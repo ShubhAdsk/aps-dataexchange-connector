@@ -382,8 +382,8 @@ namespace SampleConnector
 
         private async Task<ElementDataModel> UpdateExistingExchangeData()
         {
-            // Create wrapper on existing exchange data
-            var elementDataModel = ElementDataModel.Create(Client);
+            // Mutate the loaded model in place (ExchangeData wrapper is internal to the SDK)
+            var elementDataModel = this.currentElementDataModel;
 
             // Demonstrate element deletion (if elements exist)
             this.DeleteSampleElement(elementDataModel);
